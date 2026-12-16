@@ -1,0 +1,14 @@
+﻿OK / · h1 · активная ссылка «Главная»
+OK Link → /about · текст · активная ссылка · без перезагрузки
+OK /blog · 3 поста · layout виден · logs: [
+  'BlogTemplate смонтирован заново',
+  'BlogLayout смонтирован (сохраняется при навигации)'
+]
+OK /blog → /blog/1 · layout DOM сохранился · template перемонтирован · template logs=2, layout remount logs=0
+OK /blog/1/comments/5 · «Комментарий 5» · «К посту №1» · layout жив · template новый
+OK useRouter().push("/about") · URL /about · активная ссылка «О нас» · без перезагрузки
+OK /courses · 3 курса · вложенный layout
+OK /courses/nextjs-router · динамическая страница · layout раздела сохранён · активная ссылка «Курсы»
+OK /blog/42 · произвольный id работает
+OK ошибок в браузере нет
+ALL_ROUTING_BROWSER_TESTS_PASSED
