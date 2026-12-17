@@ -1,3 +1,4 @@
+import RouteMap from "../components/RouteMap";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -10,13 +11,16 @@ export default function AboutPage() {
   return (
     <>
       <section className="hero hero-about">
-        <span className="eyebrow">Статический маршрут · app/about/page.tsx</span>
-        <h1>О нас</h1>
-        <p className="hero-lead">Мы изучаем маршрутизацию в Next.js.</p>
-        <div className="hero-actions">
-          <Link href="/blog" className="button button-primary">Перейти в блог <span aria-hidden="true">→</span></Link>
-          <Link href="/courses" className="button button-ghost">Смотреть курсы</Link>
+        <div className="intro">
+          <span className="eyebrow">Статический маршрут · app/about/page.tsx</span>
+          <h1>О нас</h1>
+          <p className="hero-lead">Мы изучаем маршрутизацию в Next.js.</p>
+          <div className="hero-actions">
+            <Link href="/blog" className="button button-primary">Перейти в блог <span aria-hidden="true">→</span></Link>
+            <Link href="/courses" className="button button-ghost">Смотреть курсы</Link>
+          </div>
         </div>
+        <RouteMap current="/about" />
       </section>
 
       <section className="section">

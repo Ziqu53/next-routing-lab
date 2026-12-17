@@ -15,7 +15,7 @@ export default async function CommentPage({ params }: CommentPageProps) {
 
   return (
     <>
-      <section className="hero hero-article">
+      <section className="hero hero-article comment">
         <span className="eyebrow">Два динамических сегмента · [id] / comments / [commentId]</span>
         <h1>Комментарий {commentId}</h1>
         <p className="hero-lead">К посту №{id}</p>
@@ -44,7 +44,7 @@ export default async function CommentPage({ params }: CommentPageProps) {
             <span className="tag">Навигация</span>
             <h3>Вернуться к обсуждению</h3>
             <p>Родительский <code>layout.tsx</code> и <code>template.tsx</code> из <code>app/blog</code> оборачивают и этот вложенный маршрут.</p>
-            <div className="hero-actions" style={{ marginTop: 14 }}>
+            <div className="hero-actions">
               <Link href={`/blog/${id}`} className="button button-dark">← К посту №{id}</Link>
               <Link href="/blog" className="button button-outline">Все посты</Link>
             </div>

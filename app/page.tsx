@@ -1,3 +1,4 @@
+import RouteMap from "./components/RouteMap";
 import Link from "next/link";
 
 const routes = [
@@ -38,19 +39,22 @@ const routes = [
 export default function HomePage() {
   return (
     <>
-      <section className="hero hero-blog">
-        <span className="eyebrow">App Router · TypeScript · Next.js 16</span>
-        <h1>Маршрутизация и навигация</h1>
-        <p className="hero-lead">
-          Учебный многостраничный сайт: статические и динамические маршруты,
-          вложенные <code>layout.tsx</code> и <code>template.tsx</code>,
-          клиентский <code>NavBar</code> с активными ссылками и программным
-          переходом через <code>useRouter()</code>.
-        </p>
-        <div className="hero-actions">
-          <Link href="/blog" className="button button-primary">Открыть блог <span aria-hidden="true">→</span></Link>
-          <Link href="/courses" className="button button-ghost">Раздел «Курсы»</Link>
+      <section className="hero hero-home">
+        <div className="intro">
+          <span className="eyebrow">App Router · TypeScript · Next.js 16</span>
+          <h1>Маршрутизация и навигация</h1>
+          <p className="hero-lead">
+            Учебный многостраничный сайт: статические и динамические маршруты,
+            вложенные <code>layout.tsx</code> и <code>template.tsx</code>,
+            клиентский <code>NavBar</code> с активными ссылками и программным
+            переходом через <code>useRouter()</code>.
+          </p>
+          <div className="hero-actions">
+            <Link href="/blog" className="button button-primary">Открыть блог <span aria-hidden="true">→</span></Link>
+            <Link href="/courses" className="button button-ghost">Раздел «Курсы»</Link>
+          </div>
         </div>
+        <RouteMap current="/" />
       </section>
 
       <section className="section" aria-labelledby="routes-heading">
@@ -64,11 +68,14 @@ export default function HomePage() {
             активного пункта меню и DevTools → Console.
           </p>
         </div>
-        <div className="grid grid-2">
+        <div className="route-list">
           {routes.map((route) => (
             <Link key={route.href} href={route.href} className="card post-card post-link">
-              <div className="post-meta"><span className="tag">{route.tag}</span><span>{route.number}</span></div>
-              <h3>{route.title}</h3>
+              <span className="route-no">{route.number}</span>
+              <div>
+                <span className="tag">{route.tag}</span>
+                <h3>{route.title}</h3>
+              </div>
               <p>{route.text}</p>
               <span className="text-link">{route.action}</span>
             </Link>

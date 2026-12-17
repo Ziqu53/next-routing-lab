@@ -35,18 +35,18 @@ export default async function PostPage({ params }: PostPageProps) {
             <h2>{post?.title ?? `Пост №${id}`}</h2>
             <p>{post?.summary ?? "Динамический сегмент [id] принимает любое значение из URL и передаёт его в компонент через params."}</p>
             <p>В Next.js 15/16 <code>params</code> — это <code>Promise</code>, поэтому компонент объявлен <code>async</code> и получает значение через <code>const &#123; id &#125; = await params</code>.</p>
-            <Link href="/blog" className="button button-dark" style={{ marginTop: "auto", width: "fit-content" }}>← Все посты</Link>
+            <Link href="/blog" className="button button-dark">← Все посты</Link>
           </article>
 
           <aside className="card route-card">
             <p className="section-kicker">Вложенная навигация</p>
             <h2>Комментарии к посту</h2>
             <p>Следующий уровень вложенности — папка <code>comments/[commentId]</code>. Откройте комментарий:</p>
-            <div className="hero-actions" style={{ marginTop: 8 }}>
+            <div className="hero-actions">
               <Link href={`/blog/${id}/comments/5`} className="button button-primary">Комментарий 5 <span aria-hidden="true">→</span></Link>
               <Link href={`/blog/${id}/comments/42`} className="button button-ghost">Комментарий 42</Link>
             </div>
-            <pre className="code-card" style={{ marginTop: 18 }}><code>{`interface PostPageProps {
+            <pre className="code-card"><code>{`interface PostPageProps {
   params: Promise<{ id: string }>;
 }
 

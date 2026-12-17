@@ -23,7 +23,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body>
         <header className="site-header">
           <Link href="/" className="brand" aria-label="На главную">
-            <span className="brand-mark" aria-hidden="true">R</span>
+            <svg className="brand-mark" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+              <rect width="46" height="46" rx="14" fill="#072f32" />
+              <path d="M11 33V17Q11 11 17 11H28Q35 11 35 17T28 23H11M23 23 34 34" stroke="#d6f66b" strokeWidth="4" fill="none" strokeLinecap="round" />
+              <circle cx="11" cy="23" r="4" fill="white" stroke="#072f32" strokeWidth="2"/>
+              <circle cx="34" cy="34" r="4" fill="#fe795f" />
+            </svg>
             <span>
               <span className="brand-title">Next.js Routing Lab</span>
               <span className="brand-subtitle">маршруты · layouts · templates</span>

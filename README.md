@@ -7,7 +7,7 @@ Next.js 16.5.2 · React 19.3.1 · TypeScript · App Router.
 ## Запуск
 
 ```bash
-npm install
+npm ci --legacy-peer-deps
 npm run dev
 ```
 
@@ -38,3 +38,13 @@ npm run dev
 ## Проверка
 
 `npm run lint`, `npm run typecheck`, `npm run build` — успешно. Результаты браузерных проверок и скриншоты: `docs/REPORT.pdf`, `docs/REPORT.md`, `docs/logs/`, `docs/screenshots/`.
+
+## Схема маршрутов
+
+На главной странице, в разделе «О нас» и в блоге можно нажимать на станции схемы. Жёлтая линия ведёт к статической странице, коралловая — к публикации и комментарию, бирюзовая — к каталогу и программе курса. Текущий раздел отмечен лаймовым цветом.
+
+- `app/components/RouteMap.tsx` — схема со ссылками на маршруты.
+- `app/components/TrackArt.tsx` — обложки курсов.
+- `docs/screenshots/` — обновлённые снимки страниц. В `docs/logs/` сохранены логи исходной версии.
+
+Основа проекта — [oen23/next](https://github.com/oen23/next), коммит `20b2eb8`.

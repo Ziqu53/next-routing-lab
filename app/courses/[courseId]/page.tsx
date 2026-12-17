@@ -1,3 +1,4 @@
+import TrackArt from "../../components/TrackArt";
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,8 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   return (
     <>
-      <section className="hero hero-article" style={{ padding: "clamp(26px, 4vw, 44px)" }}>
+      <section className="hero hero-course">
+        <TrackArt id={courseId} />
         <span className="eyebrow">Динамическая страница · /courses/[courseId]</span>
         <h1>{course.title}</h1>
         <p className="hero-lead">{course.description}</p>
@@ -36,13 +38,13 @@ export default async function CoursePage({ params }: CoursePageProps) {
         </div>
       </section>
 
-      <article className="card role-card" style={{ marginTop: 20 }}>
+      <article className="card role-card">
         <span className="tag">Программа</span>
         <h3>Чему научитесь</h3>
-        <ul className="blog-posts">
+        <ul className="lesson-list">
           {course.lessons.map((lesson, index) => (
-            <li key={lesson} style={{ padding: "13px 16px", border: "1px solid #dcd6c8", borderRadius: 14, background: "rgba(255,253,248,.8)", fontWeight: 650 }}>
-              <span><span style={{ color: "#0c7c89", marginRight: 8 }}>{String(index + 1).padStart(2, "0")}</span>{lesson}</span>
+            <li key={lesson}>
+              <span><span>{String(index + 1).padStart(2, "0")}</span>{lesson}</span>
             </li>
           ))}
         </ul>

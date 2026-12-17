@@ -34,7 +34,7 @@ export default function NavBar() {
       <button
         type="button"
         className="button button-dark"
-        style={{ minHeight: 35, padding: "0 14px", fontSize: 13, marginLeft: 3 }}
+       
         onClick={() => router.push("/about")}
       >
         Перейти к «О нас»
